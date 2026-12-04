@@ -1,0 +1,6 @@
+{
+  "name": "JANZ TALES",
+  "description": "Janz Tales — राजस्थान और भारत की परीक्षा न्यूज़, बोर्ड रिजल्ट्स, एडमिट कार्ड, और शिक्षा से जुड़ी विश्वसनीय हिंदी खबरें।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
