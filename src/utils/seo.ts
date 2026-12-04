@@ -1,5 +1,4 @@
-import type { Article, CategoryId } from '../data/articles';
-import { CATEGORIES } from '../data/articles';
+import { CATEGORIES, type Article, type CategoryId } from '../data/types';
 import { SITE_INFO, STATIC_PAGES, type StaticPageId } from '../data/pages';
 
 export interface SeoPayload {

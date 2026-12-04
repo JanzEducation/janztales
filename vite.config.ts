@@ -3,14 +3,32 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
-import { CATEGORIES, SORTED_ARTICLES } from './src/data/articles';
+import { CATEGORIES } from './src/data/types';
 import { SITE_INFO, STATIC_PAGES, type StaticPageId } from './src/data/pages';
+import { parseMarkdownPost } from './src/utils/markdown';
 import {
   buildArticleSeo,
   buildHomeSeo,
   buildStaticPageSeo,
   type SeoPayload,
 } from './src/utils/seo';
+
+function loadSortedPostsFromDisk(rootDir: string) {
+  const postsDir = path.join(rootDir, 'posts');
+  if (!fs.existsSync(postsDir)) return [];
+  return fs
+    .readdirSync(postsDir)
+    .filter((file) => file.endsWith('.md') && file.toLowerCase() !== 'readme.md')
+    .map((file) => {
+      const raw = fs.readFileSync(path.join(postsDir, file), 'utf8');
+      return parseMarkdownPost(file, raw);
+    })
+    .sort((a, b) => {
+      const dateCmp = b.dateISO.localeCompare(a.dateISO);
+      if (dateCmp !== 0) return dateCmp;
+      return a.slug.localeCompare(b.slug);
+    });
+}
 
 function escapeAttr(value: string): string {
   return value
@@ -166,15 +184,18 @@ export default defineConfig(() => {
           const indexPath = path.join(distDir, 'index.html');
           if (!fs.existsSync(indexPath)) return;
 
+          const sortedArticles = loadSortedPostsFromDisk(__dirname);
           const baseHtml = fs.readFileSync(indexPath, 'utf8');
           const origin = SITE_INFO.siteUrl;
-          const latestDate = SORTED_ARTICLES[0]?.dateISO || '2026-04-11';
+          const latestDate = sortedArticles[0]?.dateISO || '2026-04-11';
 
           // 1. Enrich root index.html with fallback article index for bots
-          const homeLinksHtml = SORTED_ARTICLES.map(
-            (a) =>
-              `<li><a href="/post/${escapeAttr(a.slug)}/">${escapeHtml(a.title)}</a> — ${escapeHtml(a.excerpt)}</li>`
-          ).join('');
+          const homeLinksHtml = sortedArticles
+            .map(
+              (a) =>
+                `<li><a href="/post/${escapeAttr(a.slug)}/">${escapeHtml(a.title)}</a> — ${escapeHtml(a.excerpt)}</li>`
+            )
+            .join('');
           const homeHtml = injectSeoIntoHtml(
             baseHtml,
             buildHomeSeo(origin, 'all'),
@@ -187,7 +208,7 @@ export default defineConfig(() => {
             { loc: `${origin}/`, lastmod: latestDate, priority: '1.0' },
           ];
 
-          for (const article of SORTED_ARTICLES) {
+          for (const article of sortedArticles) {
             const seo = buildArticleSeo(origin, article);
             const noscriptHtml = `<article><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.excerpt)}</p><p>लेखक: ${escapeHtml(article.author)} · ${escapeHtml(article.dateDisplay)}</p></article>`;
             writePageFile(

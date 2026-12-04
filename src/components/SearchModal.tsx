@@ -28,9 +28,11 @@ export function SearchModal({ open, onClose, onSelectArticle }: SearchModalProps
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
+  const trimmedQuery = query.trim();
+
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return SORTED_ARTICLES;
+    const q = trimmedQuery.toLowerCase();
+    if (!q) return [];
     return SORTED_ARTICLES.filter((a) => {
       const inMeta =
         a.title.toLowerCase().includes(q) ||
@@ -45,7 +47,7 @@ export function SearchModal({ open, onClose, onSelectArticle }: SearchModalProps
         return false;
       });
     });
-  }, [query]);
+  }, [trimmedQuery]);
 
   if (!open) return null;
 
@@ -68,23 +70,27 @@ export function SearchModal({ open, onClose, onSelectArticle }: SearchModalProps
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="परीक्षा, रिजल्ट या विषय खोजें (जैसे: MMU, NEET, RBSE)..."
+            placeholder="खबरें खोजें..."
             className="w-full bg-transparent text-base text-stone-950 dark:text-zinc-50 placeholder:text-stone-400 dark:placeholder:text-zinc-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="खोज बंद करें"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-md text-stone-500 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-md text-stone-500 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="max-h-[65vh] overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800/80">
-          {results.length === 0 ? (
-            <div className="py-12 px-6 text-center text-sm text-stone-500 dark:text-zinc-400">
-              “{query}” के लिए कोई लेख नहीं मिला।
+        <div className="max-h-[60vh] overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800/80">
+          {!trimmedQuery ? (
+            <div className="py-10 px-6 text-center text-sm text-stone-500 dark:text-zinc-400">
+              खोजने के लिए कोई शब्द या विषय लिखें।
+            </div>
+          ) : results.length === 0 ? (
+            <div className="py-10 px-6 text-center text-sm text-stone-500 dark:text-zinc-400">
+              “{trimmedQuery}” से संबंधित कोई खबर नहीं मिली।
             </div>
           ) : (
             results.map((article) => (

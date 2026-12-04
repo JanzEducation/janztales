@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Mail } from 'lucide-react';
 import { SITE_INFO, STATIC_PAGES, type StaticPageId } from '../data/pages';
+import { AutoLinkText } from './AutoLinkText';
 
 interface StaticPageProps {
   pageId: StaticPageId;
@@ -58,12 +59,16 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
               </h2>
             )}
             {sec.paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
+              <p key={idx} className="break-words">
+                <AutoLinkText text={p} />
+              </p>
             ))}
             {sec.list && (
               <ul className="space-y-2 pl-5 list-disc marker:text-red-700 dark:marker:text-red-500">
                 {sec.list.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} className="break-words">
+                    <AutoLinkText text={item} />
+                  </li>
                 ))}
               </ul>
             )}

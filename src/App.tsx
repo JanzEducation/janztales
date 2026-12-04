@@ -228,7 +228,12 @@ export default function App() {
         )}
       </main>
 
-      <Footer onNavigateHome={navigateHome} onNavigatePage={navigatePage} />
+      <Footer
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((prev) => !prev)}
+        onNavigateHome={navigateHome}
+        onNavigatePage={navigatePage}
+      />
 
       <SearchModal
         open={searchOpen}

@@ -1,13 +1,20 @@
-import { ArrowUpRight } from 'lucide-react';
-import type { CategoryId } from '../data/articles';
+import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import type { CategoryId } from '../data/types';
 import { SITE_INFO, type StaticPageId } from '../data/pages';
 
 interface FooterProps {
+  isDark: boolean;
+  onToggleTheme: () => void;
   onNavigateHome: (category?: CategoryId) => void;
   onNavigatePage: (pageId: StaticPageId) => void;
 }
 
-export function Footer({ onNavigateHome, onNavigatePage }: FooterProps) {
+export function Footer({
+  isDark,
+  onToggleTheme,
+  onNavigateHome,
+  onNavigatePage,
+}: FooterProps) {
   return (
     <footer className="mt-16 border-t border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#141416]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
@@ -159,9 +166,19 @@ export function Footer({ onNavigateHome, onNavigatePage }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-stone-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500 dark:text-zinc-500">
+        <div className="mt-10 pt-6 border-t border-stone-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-zinc-500">
           <p>© {new Date().getFullYear()} JANZ TALES ({SITE_INFO.domain}). सर्वाधिकार सुरक्षित।</p>
-          <p>सभी परीक्षा तिथियों की अंतिम पुष्टि संबंधित आधिकारिक बोर्ड पोर्टल पर करें।</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="inline-flex items-center gap-1.5 font-medium text-stone-700 dark:text-zinc-300 hover:text-red-700 dark:hover:text-red-400 transition-colors whitespace-nowrap cursor-pointer"
+              aria-label={isDark ? 'लाइट मोड चालू करें' : 'डार्क मोड चालू करें'}
+            >
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>{isDark ? 'लाइट मोड' : 'डार्क मोड'}</span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>

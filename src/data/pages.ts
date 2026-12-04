@@ -21,7 +21,6 @@ export const SITE_INFO = {
   siteUrl: 'https://janztales.online',
   founder: 'Mohammad Ayub Janz',
   primaryEmail: 'janztales@gmail.com',
-  personalEmail: 'mdayubjanz@gmail.com',
   instagramUrl: 'https://instagram.com/md_ayub_janj',
   instagramHandle: '@md_ayub_janj',
   companionSite: 'https://janzeducation.online',
@@ -73,8 +72,7 @@ export const STATIC_PAGES: Record<StaticPageId, StaticPageData> = {
           'हम पाठकों के प्रश्नों, सुझावों और प्रतिक्रिया का स्वागत करते हैं। हम 24 से 48 कार्य घंटों के भीतर हर ईमेल का उत्तर देने का प्रयास करते हैं।',
         ],
         list: [
-          'संपादकीय व सामान्य पूछताछ: janztales@gmail.com',
-          'संस्थापक संपर्क: mdayubjanz@gmail.com',
+          'आधिकारिक ईमेल: janztales@gmail.com',
           'इंस्टाग्राम: @md_ayub_janj',
         ],
       },

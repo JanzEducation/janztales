@@ -16,6 +16,7 @@ import {
   type ContentBlock,
 } from '../data/articles';
 import { EditorialImage } from './EditorialImage';
+import { AutoLinkText } from './AutoLinkText';
 
 interface ArticleReaderProps {
   article: Article;
@@ -276,7 +277,7 @@ export function ArticleReader({
                         {fact.label}
                       </dt>
                       <dd className="mt-0.5 font-medium text-stone-900 dark:text-zinc-100 font-editorial-mono break-words">
-                        {fact.value}
+                        <AutoLinkText text={fact.value} />
                       </dd>
                     </div>
                   ))}
@@ -368,7 +369,11 @@ export function ArticleReader({
 function ArticleBlock({ block }: { block: ContentBlock }) {
   switch (block.type) {
     case 'paragraph':
-      return <p>{block.text}</p>;
+      return (
+        <p className="break-words">
+          <AutoLinkText text={block.text} />
+        </p>
+      );
 
     case 'heading':
       if (block.level === 2) {
@@ -408,8 +413,8 @@ function ArticleBlock({ block }: { block: ContentBlock }) {
       return (
         <div className={`p-5 rounded-lg border ${toneStyles}`}>
           <p className={`text-xs font-bold mb-1.5 ${labelColor}`}>{block.label}</p>
-          <p className="text-[15px] leading-relaxed text-stone-800 dark:text-zinc-200">
-            {block.text}
+          <p className="text-[15px] leading-relaxed text-stone-800 dark:text-zinc-200 break-words">
+            <AutoLinkText text={block.text} />
           </p>
         </div>
       );
@@ -417,7 +422,7 @@ function ArticleBlock({ block }: { block: ContentBlock }) {
 
     case 'table':
       return (
-        <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#18181B]">
+        <div className="w-full overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#18181B]">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="border-b border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900/70">
@@ -437,13 +442,13 @@ function ArticleBlock({ block }: { block: ContentBlock }) {
                   {row.map((cell, cellIdx) => (
                     <td
                       key={cellIdx}
-                      className={`py-3 px-4 font-editorial-mono ${
+                      className={`py-3 px-4 font-editorial-mono break-words ${
                         cellIdx === 0
                           ? 'font-medium text-stone-900 dark:text-zinc-100'
                           : 'text-stone-700 dark:text-zinc-300'
                       }`}
                     >
-                      {cell}
+                      <AutoLinkText text={cell} />
                     </td>
                   ))}
                 </tr>
@@ -458,13 +463,13 @@ function ArticleBlock({ block }: { block: ContentBlock }) {
         return (
           <ol className="space-y-3 pl-5 list-decimal marker:font-editorial-mono marker:text-stone-500 dark:marker:text-zinc-400">
             {block.items.map((item, idx) => (
-              <li key={idx} className="pl-1">
+              <li key={idx} className="pl-1 break-words">
                 {item.label && (
                   <strong className="font-semibold text-stone-950 dark:text-zinc-50">
                     {item.label}{' '}
                   </strong>
                 )}
-                <span>{item.text}</span>
+                <AutoLinkText text={item.text} />
               </li>
             ))}
           </ol>
@@ -473,13 +478,13 @@ function ArticleBlock({ block }: { block: ContentBlock }) {
       return (
         <ul className="space-y-3 pl-5 list-disc marker:text-red-700 dark:marker:text-red-500">
           {block.items.map((item, idx) => (
-            <li key={idx} className="pl-1">
+            <li key={idx} className="pl-1 break-words">
               {item.label && (
                 <strong className="font-semibold text-stone-950 dark:text-zinc-50">
                   {item.label}{' '}
                 </strong>
               )}
-              <span>{item.text}</span>
+              <AutoLinkText text={item.text} />
             </li>
           ))}
         </ul>
@@ -500,13 +505,13 @@ function ArticleBlock({ block }: { block: ContentBlock }) {
                 href={link.href}
                 target={link.href.startsWith('mailto:') ? undefined : '_blank'}
                 rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                className={`inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-semibold rounded-md transition-colors ${
+                className={`inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-semibold rounded-md transition-colors break-words ${
                   link.primary
                     ? 'bg-red-700 text-white hover:bg-red-800'
                     : 'bg-stone-100 dark:bg-zinc-900 text-stone-900 dark:text-zinc-100 border border-stone-200 dark:border-zinc-700 hover:border-red-700 dark:hover:border-red-500'
                 }`}
               >
-                <span>{link.label}</span>
+                <span className="min-w-0 break-words">{link.label}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </a>
             ))}
@@ -526,8 +531,8 @@ function ArticleBlock({ block }: { block: ContentBlock }) {
 
     case 'disclaimer':
       return (
-        <p className="pt-5 border-t border-stone-200 dark:border-zinc-800 text-xs sm:text-sm leading-relaxed text-stone-500 dark:text-zinc-400">
-          {block.text}
+        <p className="pt-5 border-t border-stone-200 dark:border-zinc-800 text-xs sm:text-sm leading-relaxed text-stone-500 dark:text-zinc-400 break-words">
+          <AutoLinkText text={block.text} />
         </p>
       );
   }
@@ -556,8 +561,8 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
               />
             </button>
             {isOpen && (
-              <div className="px-5 pb-4 text-sm sm:text-[15px] leading-relaxed text-stone-600 dark:text-zinc-300">
-                {item.answer}
+              <div className="px-5 pb-4 text-sm sm:text-[15px] leading-relaxed text-stone-600 dark:text-zinc-300 break-words">
+                <AutoLinkText text={item.answer} />
               </div>
             )}
           </div>
