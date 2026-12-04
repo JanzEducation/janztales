@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { getArticleBySlug, type CategoryId } from './data/articles';
-import { STATIC_PAGES, type StaticPageId } from './data/pages';
+import { type StaticPageId } from './data/pages';
+import {
+  applyDocumentSeo,
+  buildArticleSeo,
+  buildHomeSeo,
+  buildStaticPageSeo,
+} from './utils/seo';
 import { Header, type RouteState } from './components/Header';
 import { FrontPage } from './components/FrontPage';
 import { ArticleReader } from './components/ArticleReader';
@@ -9,33 +15,39 @@ import { StaticPage } from './components/StaticPage';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
 
-function parseHashToRoute(): { route: RouteState; category: CategoryId } {
-  const hash = window.location.hash.replace(/^#\/?/, '');
-  if (!hash) return { route: { view: 'home' }, category: 'all' };
+const VALID_CATEGORIES: CategoryId[] = ['all', 'exam-news', 'results', 'rajasthan', 'test-series'];
+const VALID_PAGES: StaticPageId[] = ['about', 'contact', 'privacy-policy', 'terms'];
 
-  if (hash.startsWith('post/')) {
-    const slug = hash.slice(5);
+function parseLocationToRoute(): { route: RouteState; category: CategoryId } {
+  const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  const cleanHash = window.location.hash.replace(/^#\/?|\/+$/g, '');
+  const target = cleanPath || cleanHash;
+
+  if (!target) return { route: { view: 'home' }, category: 'all' };
+
+  if (target.startsWith('post/')) {
+    const slug = target.slice(5).replace(/\/+$/, '');
     if (getArticleBySlug(slug)) {
       return { route: { view: 'article', slug }, category: 'all' };
     }
   }
 
-  if (hash.startsWith('category/')) {
-    const cat = hash.slice(9) as CategoryId;
-    if (['all', 'exam-news', 'results', 'rajasthan', 'test-series'].includes(cat)) {
+  if (target.startsWith('category/')) {
+    const cat = target.slice(9).replace(/\/+$/, '') as CategoryId;
+    if (VALID_CATEGORIES.includes(cat)) {
       return { route: { view: 'home', category: cat }, category: cat };
     }
   }
 
-  if (['about', 'contact', 'privacy-policy', 'terms'].includes(hash)) {
-    return { route: { view: 'page', pageId: hash as StaticPageId }, category: 'all' };
+  if (VALID_PAGES.includes(target as StaticPageId)) {
+    return { route: { view: 'page', pageId: target as StaticPageId }, category: 'all' };
   }
 
   return { route: { view: 'home' }, category: 'all' };
 }
 
 export default function App() {
-  const initial = parseHashToRoute();
+  const initial = parseLocationToRoute();
   const [route, setRoute] = useState<RouteState>(initial.route);
   const [activeCategory, setActiveCategory] = useState<CategoryId>(initial.category);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -63,18 +75,22 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Listen for browser back/forward hash navigation
+  // Listen for browser back/forward navigation (clean URLs + legacy hash fallback)
   useEffect(() => {
-    const onHashChange = () => {
-      const next = parseHashToRoute();
+    const syncRoute = () => {
+      const next = parseLocationToRoute();
       setRoute(next.route);
       if (next.route.view === 'home') {
         setActiveCategory(next.category);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   // Keyboard shortcut Ctrl/Cmd + K for instant search
@@ -96,43 +112,46 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Sync dynamic document title for SEO & browser tabs
+  // Dynamically sync complete SEO metadata + Schema.org JSON-LD on every route change
   useEffect(() => {
+    const origin = window.location.origin;
     if (route.view === 'article') {
       const art = getArticleBySlug(route.slug);
-      document.title = art ? `${art.shortTitle} | JANZ TALES` : 'JANZ TALES';
+      if (art) {
+        applyDocumentSeo(buildArticleSeo(origin, art));
+        return;
+      }
     } else if (route.view === 'page') {
-      const page = STATIC_PAGES[route.pageId];
-      document.title = `${page.title} | JANZ TALES`;
-    } else {
-      document.title = 'JANZ TALES — शिक्षा, परीक्षा न्यूज़ और बोर्ड रिजल्ट्स';
+      applyDocumentSeo(buildStaticPageSeo(origin, route.pageId));
+      return;
     }
-  }, [route]);
+    applyDocumentSeo(buildHomeSeo(origin, activeCategory));
+  }, [route, activeCategory]);
 
   const navigateHome = useCallback((category: CategoryId = 'all') => {
     setActiveCategory(category);
     setRoute({ view: 'home', category });
-    const nextHash = category === 'all' ? '' : `#category/${category}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash || window.location.pathname);
+    const nextPath = category === 'all' ? '/' : `/category/${category}/`;
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const navigateArticle = useCallback((slug: string) => {
     setRoute({ view: 'article', slug });
-    const nextHash = `#post/${slug}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+    const nextPath = `/post/${slug}/`;
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const navigatePage = useCallback((pageId: StaticPageId) => {
     setRoute({ view: 'page', pageId });
-    const nextHash = `#${pageId}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+    const nextPath = `/${pageId}/`;
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -141,7 +160,7 @@ export default function App() {
     route.view === 'article' ? getArticleBySlug(route.slug) : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-stone-900 dark:bg-[#0F0F10] dark:text-zinc-100 transition-colors duration-200">
+    <div className="min-h-screen w-full flex flex-col bg-[#FAFAF9] text-stone-900 dark:bg-[#0F0F10] dark:text-zinc-100 transition-colors duration-200">
       <Header
         route={route}
         activeCategory={activeCategory}
@@ -152,7 +171,7 @@ export default function App() {
         onOpenSearch={() => setSearchOpen(true)}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full">
         {route.view === 'article' && activeArticle ? (
           <ArticleReader
             article={activeArticle}
@@ -186,7 +205,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="ऊपर जाएं"
-          className="fixed bottom-6 right-6 z-30 inline-flex items-center justify-center w-11 h-11 rounded-full bg-stone-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-lg hover:bg-red-700 dark:hover:bg-red-500 dark:hover:text-white transition-colors cursor-pointer"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center justify-center w-11 h-11 rounded-full bg-stone-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-lg hover:bg-red-700 dark:hover:bg-red-500 dark:hover:text-white transition-colors cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </button>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { ARTICLES } from '../data/articles';
+import { SORTED_ARTICLES } from '../data/articles';
 
 interface SearchModalProps {
   open: boolean;
@@ -30,8 +30,8 @@ export function SearchModal({ open, onClose, onSelectArticle }: SearchModalProps
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return ARTICLES;
-    return ARTICLES.filter((a) => {
+    if (!q) return SORTED_ARTICLES;
+    return SORTED_ARTICLES.filter((a) => {
       const inMeta =
         a.title.toLowerCase().includes(q) ||
         a.excerpt.toLowerCase().includes(q) ||
@@ -68,8 +68,8 @@ export function SearchModal({ open, onClose, onSelectArticle }: SearchModalProps
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="परीक्षा, रिजल्ट या विषय खोजें (जैसे: MMU, NEET, RBSE, Lab Assistant)..."
-            className="w-full bg-transparent text-sm sm:text-base text-stone-950 dark:text-zinc-50 placeholder:text-stone-400 dark:placeholder:text-zinc-500 focus:outline-none"
+            placeholder="परीक्षा, रिजल्ट या विषय खोजें (जैसे: MMU, NEET, RBSE)..."
+            className="w-full bg-transparent text-base text-stone-950 dark:text-zinc-50 placeholder:text-stone-400 dark:placeholder:text-zinc-500 focus:outline-none"
           />
           <button
             type="button"

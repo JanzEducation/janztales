@@ -852,12 +852,23 @@ export const ARTICLES: Article[] = [
   },
 ];
 
+export const SORTED_ARTICLES: Article[] = [...ARTICLES].sort((a, b) =>
+  b.dateISO.localeCompare(a.dateISO)
+);
+
+export const LATEST_POST_DATE: string =
+  SORTED_ARTICLES[0]?.updatedDisplay || SORTED_ARTICLES[0]?.dateDisplay || '';
+
 export function getArticleBySlug(slug: string): Article | undefined {
-  return ARTICLES.find((a) => a.slug === slug);
+  return SORTED_ARTICLES.find((a) => a.slug === slug);
 }
 
-export function getRelatedArticles(currentSlug: string, category: Article['category'], limit = 3): Article[] {
-  const others = ARTICLES.filter((a) => a.slug !== currentSlug);
+export function getRelatedArticles(
+  currentSlug: string,
+  category: Article['category'],
+  limit = 3
+): Article[] {
+  const others = SORTED_ARTICLES.filter((a) => a.slug !== currentSlug);
   const sameCategory = others.filter((a) => a.category === category);
   const differentCategory = others.filter((a) => a.category !== category);
   return [...sameCategory, ...differentCategory].slice(0, limit);

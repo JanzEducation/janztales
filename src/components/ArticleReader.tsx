@@ -66,8 +66,8 @@ export function ArticleReader({
 
   const shareUrl =
     typeof window !== 'undefined'
-      ? window.location.href
-      : `https://janztales.online/#post/${article.slug}`;
+      ? `${window.location.origin}/post/${article.slug}/`
+      : `https://janztales.online/post/${article.slug}/`;
 
   const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(
     `${article.title}\n\nपूरी खबर पढ़ें: ${shareUrl}`
@@ -103,23 +103,23 @@ export function ArticleReader({
         />
       </div>
 
-      <article className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <article className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-12">
         {/* Top Breadcrumb & Reading Comfort Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-stone-200 dark:border-zinc-800">
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 dark:text-zinc-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-stone-200 dark:border-zinc-800">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 dark:text-zinc-400 min-w-0">
             <button
               type="button"
               onClick={() => onBack('all')}
-              className="inline-flex items-center gap-1.5 font-medium text-stone-800 dark:text-zinc-200 hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-stone-800 dark:text-zinc-200 hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               सभी खबरें
             </button>
             <span aria-hidden="true">/</span>
             <button
               type="button"
               onClick={() => onBack(article.category)}
-              className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
+              className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer truncate"
             >
               {article.categoryLabel}
             </button>
@@ -127,7 +127,7 @@ export function ArticleReader({
 
           {/* Font Size Switcher for comfortable Hindi reading */}
           <div
-            className="flex items-center gap-1 p-1 rounded-md bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800"
+            className="flex items-center gap-1 p-1 rounded-md bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shrink-0"
             role="group"
             aria-label="अक्षर का आकार बदलें"
           >
@@ -155,11 +155,11 @@ export function ArticleReader({
         </div>
 
         {/* Asymmetric 70/30 Editorial Reading Grid */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Main Reading Column (Optimal 65-72ch measure) */}
-          <div className="lg:col-span-8 max-w-[72ch]">
+          <div className="lg:col-span-8 min-w-0 max-w-full lg:max-w-[72ch]">
             {/* Unboxed Metadata */}
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-stone-500 dark:text-zinc-400">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-stone-500 dark:text-zinc-400">
               <span className="font-semibold text-red-700 dark:text-red-400">
                 {article.categoryLabel}
               </span>
@@ -175,7 +175,7 @@ export function ArticleReader({
               <span>{article.readMinutes} मिनट पढ़ें</span>
             </div>
 
-            <h1 className="mt-3.5 headline-balance text-2xl sm:text-3xl lg:text-[2.25rem] font-bold leading-[1.28] text-stone-950 dark:text-zinc-50">
+            <h1 className="mt-3.5 headline-balance text-2xl sm:text-3xl lg:text-[2.25rem] font-bold leading-[1.3] text-stone-950 dark:text-zinc-50 break-words">
               {article.title}
             </h1>
 

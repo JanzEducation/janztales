@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, Moon, Search, Sun, X } from 'lucide-react';
-import type { CategoryId } from '../data/articles';
+import { LATEST_POST_DATE, type CategoryId } from '../data/articles';
 import type { StaticPageId } from '../data/pages';
 
 export type RouteState =
@@ -37,12 +37,6 @@ export function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const todayHindi = new Intl.DateTimeFormat('hi-IN', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date());
-
   const handleNavClick = (action: (typeof NAV_ITEMS)[number]['action']) => {
     setMobileMenuOpen(false);
     if (action === 'about') {
@@ -63,13 +57,13 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FAFAF9]/95 dark:bg-[#0F0F10]/95 backdrop-blur-sm border-b border-stone-200 dark:border-zinc-800">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-40 w-full bg-[#FAFAF9]/95 dark:bg-[#0F0F10]/95 backdrop-blur-sm border-b border-stone-200 dark:border-zinc-800">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-zinc-50 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
+            className="font-display text-lg sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-zinc-50 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
           >
             <span className="text-red-700 dark:text-red-500">JANZ</span> TALES
           </button>
@@ -103,7 +97,7 @@ export function Header({
             <button
               type="button"
               onClick={onOpenSearch}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:bg-red-700 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-sm font-medium rounded-md bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:bg-red-700 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               aria-label="खबरें खोजें"
             >
               <Search className="w-4 h-4 shrink-0" />
@@ -113,7 +107,7 @@ export function Header({
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-stone-200 dark:border-zinc-800 text-stone-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-stone-200 dark:border-zinc-800 text-stone-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer shrink-0"
               aria-label={mobileMenuOpen ? 'मेन्यू बंद करें' : 'मेन्यू खोलें'}
               aria-expanded={mobileMenuOpen}
             >
@@ -161,32 +155,28 @@ export function Header({
         )}
       </header>
 
-      {/* Editorial Utility Ribbon (non-sticky so mobile sticky height stays strictly under 15%) */}
-      <div className="border-b border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#141416]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600 dark:text-zinc-400">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="font-medium text-stone-800 dark:text-zinc-200 whitespace-nowrap">
-              राजस्थान शिक्षा संस्करण
+      {/* Editorial Utility Ribbon — displays real latest post update date */}
+      <div className="w-full border-b border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#141416]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 text-xs text-stone-600 dark:text-zinc-400">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-medium text-stone-800 dark:text-zinc-200 truncate">
+              ताज़ा अपडेट: <span className="font-editorial-mono">{LATEST_POST_DATE}</span>
             </span>
-            <span aria-hidden="true" className="text-stone-300 dark:text-zinc-700">
-              ·
-            </span>
-            <span className="font-editorial-mono truncate">{todayHindi}</span>
             <span aria-hidden="true" className="hidden sm:inline text-stone-300 dark:text-zinc-700">
               ·
             </span>
             <span className="hidden sm:inline truncate">janztales.online</span>
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <button
               type="button"
               onClick={() => onNavigatePage('contact')}
-              className="hover:text-stone-950 dark:hover:text-zinc-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden sm:inline hover:text-stone-950 dark:hover:text-zinc-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               संपर्क व सुझाव
             </button>
-            <span aria-hidden="true" className="text-stone-300 dark:text-zinc-700">
+            <span aria-hidden="true" className="hidden sm:inline text-stone-300 dark:text-zinc-700">
               /
             </span>
             <button

@@ -129,7 +129,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="जैसे: राहुल शर्मा"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
                       />
                     </div>
                     <div>
@@ -146,7 +146,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
                       />
                     </div>
                   </div>
@@ -165,7 +165,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="अपना प्रश्न, सुझाव या सुधार विवरण लिखें..."
-                      className="w-full px-3.5 py-2.5 text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
                     />
                   </div>
 

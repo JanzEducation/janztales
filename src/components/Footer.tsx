@@ -138,17 +138,6 @@ export function Footer({ onNavigateHome, onNavigatePage }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={SITE_INFO.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-red-700 dark:hover:text-red-400 transition-colors"
-                >
-                  GitHub (JanzEducation)
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
                   href={SITE_INFO.companionSite}
                   target="_blank"
                   rel="noopener noreferrer"
