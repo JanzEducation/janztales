@@ -111,6 +111,27 @@ function writePageFile(distDir: string, relativeRoute: string, html: string) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
 
+function buildRedirectHtml(targetUrl: string, targetPath: string, title: string): string {
+  const safeUrl = escapeAttr(targetUrl);
+  const safePath = escapeAttr(targetPath);
+  const safeTitle = escapeHtml(title);
+  return `<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>${safeTitle}</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="${safeUrl}" />
+    <meta http-equiv="refresh" content="0; url=${safeUrl}" />
+    <script>window.location.replace(${JSON.stringify(targetPath)});</script>
+  </head>
+  <body>
+    <p>आपको नए पृष्ठ पर भेजा जा रहा है: <a href="${safePath}">${safeTitle}</a></p>
+  </body>
+</html>
+`;
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
@@ -135,7 +156,7 @@ export default defineConfig(() => {
         },
       },
       // Automatically generates per-article & per-page SEO HTML files,
-      // sitemap.xml, robots.txt, and 404.html on every production build.
+      // legacy Jekyll URL redirects, sitemap.xml, robots.txt, and 404.html on every build.
       {
         name: 'auto-seo-static-pages',
         apply: 'build',
@@ -161,7 +182,7 @@ export default defineConfig(() => {
           );
           fs.writeFileSync(indexPath, homeHtml, 'utf8');
 
-          // 2. Generate static SEO HTML for every article
+          // 2. Generate static SEO HTML for every article + redirects for legacy Jekyll URLs
           const sitemapEntries: { loc: string; lastmod: string; priority: string }[] = [
             { loc: `${origin}/`, lastmod: latestDate, priority: '1.0' },
           ];
@@ -179,6 +200,19 @@ export default defineConfig(() => {
               lastmod: article.dateISO,
               priority: '0.9',
             });
+
+            // Emit static canonical redirect HTML at every old Google-indexed Jekyll URL
+            if (article.legacyPaths) {
+              const targetPath = `/post/${article.slug}/`;
+              const targetUrl = `${origin}${targetPath}`;
+              const redirectHtml = buildRedirectHtml(targetUrl, targetPath, seo.title);
+              for (const legacyPath of article.legacyPaths) {
+                const relFile = legacyPath.replace(/^\/+/, '');
+                const fullFilePath = path.join(distDir, relFile);
+                fs.mkdirSync(path.dirname(fullFilePath), { recursive: true });
+                fs.writeFileSync(fullFilePath, redirectHtml, 'utf8');
+              }
+            }
           }
 
           // 3. Generate static SEO HTML for every category

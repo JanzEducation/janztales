@@ -43,6 +43,7 @@ export interface Article {
   imageAlt?: string;
   imageCaption?: string;
   keywords: string[];
+  legacyPaths?: string[];
   quickFacts: { label: string; value: string }[];
   blocks: ContentBlock[];
 }
@@ -66,6 +67,9 @@ export const ARTICLES: Article[] = [
     imageAlt: 'जोधपुर स्थित मारवाड़ मेडिकल यूनिवर्सिटी परिसर में छात्र',
     imageCaption: 'प्रतीकात्मक चित्र — मारवाड़ मेडिकल यूनिवर्सिटी (MMU) जोधपुर संभाग के नर्सिंग व मेडिकल कॉलेजों के लिए प्रवेश परीक्षा आयोजित करेगी।',
     keywords: ['MMU ET 2026', 'Marwar Medical University', 'Rajasthan BSc Nursing', 'RUHS vs MMU', 'Jodhpur Nursing Admission'],
+    legacyPaths: [
+      '/news/education updates/2026/04/11/mmu-et-2026-breaking-news-application-form.html',
+    ],
     quickFacts: [
       { label: 'संस्थान', value: 'मारवाड़ मेडिकल यूनिवर्सिटी (MMU), जोधपुर' },
       { label: 'आवेदन शुरू', value: '20 अप्रैल 2026' },
@@ -206,6 +210,9 @@ export const ARTICLES: Article[] = [
     imageAlt: 'नीट यूजी मेडिकल प्रवेश परीक्षा की तैयारी करती छात्रा और एनसीईआरटी पुस्तकें',
     imageCaption: 'प्रतीकात्मक चित्र — NEET UG 2026 में 720 अंकों में से 360 अंक केवल जीव विज्ञान (Biology) से पूछे जाएंगे।',
     keywords: ['NEET UG 2026', 'NTA NEET', 'MBBS Admission', 'NEET Exam Pattern 180 Questions', 'NEET 3 May 2026'],
+    legacyPaths: [
+      '/education/medical/2026/03/09/neet-ug-2026-application-form-extended.html',
+    ],
     quickFacts: [
       { label: 'परीक्षा एजेंसी', value: 'National Testing Agency (NTA)' },
       { label: 'अंतिम तिथि (बढ़ी हुई)', value: '11 मार्च 2026 (रात 9:00 बजे)' },
@@ -355,6 +362,9 @@ export const ARTICLES: Article[] = [
     imageAlt: 'विज्ञान प्रयोगशाला में माइक्रोस्कोप और फ्लास्क के साथ प्रयोगशाला सहायक अभ्यास',
     imageCaption: 'प्रतीकात्मक चित्र — RSSB प्रयोगशाला सहायक (विज्ञान) परीक्षा 10 मई 2026 को ऑफलाइन OMR मोड में होगी।',
     keywords: ['Rajasthan Lab Assistant Exam Date 2026', 'RSMSSB', 'RSSB Advt 05/2026', 'Prayogshala Sahayak 804 Posts'],
+    legacyPaths: [
+      '/education/jobs/2026/03/09/rajasthan-lab-assistant-exam-date-2026.html',
+    ],
     quickFacts: [
       { label: 'भर्ती बोर्ड', value: 'RSSB / RSMSSB (Advt No. 05/2026)' },
       { label: 'कुल पद', value: '804 पद (लेवल-8 वेतनमान)' },
@@ -494,6 +504,9 @@ export const ARTICLES: Article[] = [
     imageAlt: 'राजस्थान बोर्ड परीक्षा उत्तर पुस्तिकाएं और विद्यालय पुस्तकालय मेज',
     imageCaption: 'प्रतीकात्मक चित्र — राजस्थान बोर्ड (BSER अजमेर) 10वीं परिणाम आधिकारिक पोर्टल और DigiLocker पर उपलब्ध।',
     keywords: ['RBSE 10th Result 2026', 'BSER Ajmer', 'rajresults.nic.in', 'rajeduboard.rajasthan.gov.in'],
+    legacyPaths: [
+      '/education/results/2026/03/05/rbse-10th-result-2026.html',
+    ],
     quickFacts: [
       { label: 'बोर्ड', value: 'BSER अजमेर (राजस्थान बोर्ड)' },
       { label: 'कक्षा', value: '10वीं (Secondary)' },
@@ -617,6 +630,9 @@ export const ARTICLES: Article[] = [
     imageAlt: 'राजस्थान के ग्रामीण ग्राम पंचायत भवन का प्रातःकालीन दृश्य',
     imageCaption: 'प्रतीकात्मक चित्र — राज्य निर्वाचन आयोग की वेबसाइट पर वार्ड व पंचायत अनुसार मतदाता सूची उपलब्ध।',
     keywords: ['Rajasthan Gram Panchayat Voter List 2026', 'SEC Rajasthan', 'E-Roll Search', 'Panchayat Chunav'],
+    legacyPaths: [
+      '/update/news/2026/03/06/rajasthan-gram-panchayat-voter-list-2026.html',
+    ],
     quickFacts: [
       { label: 'जारीकर्ता', value: 'राज्य निर्वाचन आयोग, राजस्थान' },
       { label: 'मतदाता पात्रता', value: '18 वर्ष या अधिक आयु' },
@@ -703,6 +719,9 @@ export const ARTICLES: Article[] = [
     readMinutes: 4,
     featuredTier: 'archive',
     keywords: ['RBSE 12th Result 2026', '12th Science Commerce Arts', 'BSER Ajmer', 'rajeduboard'],
+    legacyPaths: [
+      '/education/results/2026/03/05/rbse-12th-result-2026.html',
+    ],
     quickFacts: [
       { label: 'बोर्ड', value: 'BSER अजमेर (राजस्थान बोर्ड)' },
       { label: 'साइंस व कॉमर्स', value: 'मार्च 2026 अंतिम सप्ताह (संभावित)' },
@@ -810,6 +829,9 @@ export const ARTICLES: Article[] = [
     readMinutes: 2,
     featuredTier: 'archive',
     keywords: ['Janz Education', 'Free Test Series Rajasthan', 'Lab Assistant Mock Test', 'RUHS PYQ', 'BSTC Test Series'],
+    legacyPaths: [
+      '/2026/03/01/janz-education.html',
+    ],
     quickFacts: [
       { label: 'संस्थापक', value: 'Mohammad Ayub Janz' },
       { label: 'लक्षित परीक्षाएं', value: 'Lab Assistant, RUHS, BSTC' },

@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { getArticleBySlug, type CategoryId } from './data/articles';
+import {
+  getArticleBySlug,
+  SORTED_ARTICLES,
+  type CategoryId,
+} from './data/articles';
 import { type StaticPageId } from './data/pages';
 import {
   applyDocumentSeo,
@@ -18,7 +22,39 @@ import { SearchModal } from './components/SearchModal';
 const VALID_CATEGORIES: CategoryId[] = ['all', 'exam-news', 'results', 'rajasthan', 'test-series'];
 const VALID_PAGES: StaticPageId[] = ['about', 'contact', 'privacy-policy', 'terms'];
 
+function resolveLegacySlug(pathname: string): string | undefined {
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    decoded = pathname;
+  }
+  const normalized = decoded.toLowerCase().replace(/\/+$/, '');
+  for (const article of SORTED_ARTICLES) {
+    if (
+      article.legacyPaths?.some(
+        (legacy) => legacy.toLowerCase().replace(/\/+$/, '') === normalized
+      )
+    ) {
+      return article.slug;
+    }
+    if (normalized.endsWith(`/${article.slug}.html`)) {
+      return article.slug;
+    }
+  }
+  if (normalized.endsWith('/janz-education.html')) {
+    return 'janz-education-free-test-series';
+  }
+  return undefined;
+}
+
 function parseLocationToRoute(): { route: RouteState; category: CategoryId } {
+  const legacySlug = resolveLegacySlug(window.location.pathname);
+  if (legacySlug) {
+    window.history.replaceState(null, '', `/post/${legacySlug}/`);
+    return { route: { view: 'article', slug: legacySlug }, category: 'all' };
+  }
+
   const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
   const cleanHash = window.location.hash.replace(/^#\/?|\/+$/g, '');
   const target = cleanPath || cleanHash;
