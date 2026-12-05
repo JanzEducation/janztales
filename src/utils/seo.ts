@@ -20,6 +20,16 @@ function toAbsoluteUrl(origin: string, pathOrUrl?: string): string {
   return `${origin}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
 }
 
+function toIstIsoTimestamp(dateISO: string): string {
+  const cleaned = dateISO.trim().replace(' ', 'T');
+  const m = cleaned.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::(\d{2}))?)?/);
+  if (!m) return `${cleaned}T09:00:00+05:30`;
+  const datePart = m[1];
+  const hmPart = m[2] || '09:00';
+  const secPart = m[3] || '00';
+  return `${datePart}T${hmPart}:${secPart}+05:30`;
+}
+
 export function buildHomeSeo(origin: string, category: CategoryId = 'all'): SeoPayload {
   const catMeta = CATEGORIES.find((c) => c.id === category);
   const isAll = category === 'all';
@@ -67,8 +77,8 @@ export function buildArticleSeo(origin: string, article: Article): SeoPayload {
       headline: article.title,
       description: article.excerpt,
       image: [ogImage],
-      datePublished: `${article.dateISO}T09:00:00+05:30`,
-      dateModified: `${article.dateISO}T09:00:00+05:30`,
+      datePublished: toIstIsoTimestamp(article.dateISO),
+      dateModified: toIstIsoTimestamp(article.dateISO),
       inLanguage: 'hi-IN',
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -135,7 +145,7 @@ export function buildArticleSeo(origin: string, article: Article): SeoPayload {
     ogType: 'article',
     ogImage,
     keywords: article.keywords.join(', '),
-    publishedTime: `${article.dateISO}T09:00:00+05:30`,
+    publishedTime: toIstIsoTimestamp(article.dateISO),
     jsonLd: schemas,
   };
 }

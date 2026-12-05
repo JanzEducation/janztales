@@ -32,6 +32,16 @@ export function formatHindiDate(dateISO: string): string {
   return `${dayStr} ${monthName} ${year}`;
 }
 
+export function toSortableDateKey(dateISO: string): string {
+  const cleaned = dateISO.trim().replace(' ', 'T');
+  const m = cleaned.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::(\d{2}))?)?/);
+  if (!m) return cleaned;
+  const datePart = m[1];
+  const hmPart = m[2] || '00:00';
+  const secPart = m[3] || '00';
+  return `${datePart}T${hmPart}:${secPart}`;
+}
+
 function stripQuotes(val: string): string {
   const trimmed = val.trim();
   if (

@@ -1,4 +1,4 @@
-import { parseMarkdownPost } from '../utils/markdown';
+import { parseMarkdownPost, toSortableDateKey } from '../utils/markdown';
 import { CATEGORIES, type Article, type CategoryId, type ContentBlock } from './types';
 
 export { CATEGORIES, type Article, type CategoryId, type ContentBlock };
@@ -14,9 +14,9 @@ export const ARTICLES: Article[] = Object.entries(rawPostModules)
   .map(([filePath, rawContent]) => parseMarkdownPost(filePath, rawContent));
 
 export const SORTED_ARTICLES: Article[] = [...ARTICLES].sort((a, b) => {
-  const dateCmp = b.dateISO.localeCompare(a.dateISO);
+  const dateCmp = toSortableDateKey(b.dateISO).localeCompare(toSortableDateKey(a.dateISO));
   if (dateCmp !== 0) return dateCmp;
-  return a.slug.localeCompare(b.slug);
+  return b.slug.localeCompare(a.slug);
 });
 
 export function getArticleBySlug(slug: string): Article | undefined {

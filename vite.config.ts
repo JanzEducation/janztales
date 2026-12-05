@@ -5,7 +5,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { CATEGORIES } from './src/data/types';
 import { SITE_INFO, STATIC_PAGES, type StaticPageId } from './src/data/pages';
-import { parseMarkdownPost } from './src/utils/markdown';
+import { parseMarkdownPost, toSortableDateKey } from './src/utils/markdown';
 import {
   buildArticleSeo,
   buildHomeSeo,
@@ -24,9 +24,9 @@ function loadSortedPostsFromDisk(rootDir: string) {
       return parseMarkdownPost(file, raw);
     })
     .sort((a, b) => {
-      const dateCmp = b.dateISO.localeCompare(a.dateISO);
+      const dateCmp = toSortableDateKey(b.dateISO).localeCompare(toSortableDateKey(a.dateISO));
       if (dateCmp !== 0) return dateCmp;
-      return a.slug.localeCompare(b.slug);
+      return b.slug.localeCompare(a.slug);
     });
 }
 
@@ -187,7 +187,7 @@ export default defineConfig(() => {
           const sortedArticles = loadSortedPostsFromDisk(__dirname);
           const baseHtml = fs.readFileSync(indexPath, 'utf8');
           const origin = SITE_INFO.siteUrl;
-          const latestDate = sortedArticles[0]?.dateISO || '2026-04-11';
+          const latestDate = (sortedArticles[0]?.dateISO || '2026-12-05').slice(0, 10);
 
           // 1. Enrich root index.html with fallback article & legal page links for bots
           const homeLinksHtml = sortedArticles
@@ -220,7 +220,7 @@ export default defineConfig(() => {
             );
             sitemapEntries.push({
               loc: `${origin}/post/${article.slug}/`,
-              lastmod: article.dateISO,
+              lastmod: article.dateISO.slice(0, 10),
               priority: '0.9',
             });
 
