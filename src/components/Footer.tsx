@@ -54,6 +54,15 @@ export function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigateHome('exam-paper')}
+                  className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
+                >
+                  एग्जाम पेपर
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigateHome('results')}
                   className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
                 >
@@ -81,10 +90,10 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Column 3: Institutional Pages */}
+          {/* Column 3: Institutional Pages (English for AdSense clarity) */}
           <div>
             <h3 className="text-sm font-semibold text-stone-950 dark:text-zinc-100 mb-3.5">
-              जानकारी व नीतियाँ
+              Site Info &amp; Policies
             </h3>
             <ul className="space-y-2.5 text-sm text-stone-600 dark:text-zinc-400">
               <li>
@@ -93,7 +102,7 @@ export function Footer({
                   onClick={() => onNavigatePage('about')}
                   className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
                 >
-                  हमारे बारे में
+                  About Us
                 </button>
               </li>
               <li>
@@ -102,7 +111,7 @@ export function Footer({
                   onClick={() => onNavigatePage('contact')}
                   className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
                 >
-                  संपर्क करें
+                  Contact Us
                 </button>
               </li>
               <li>
@@ -111,7 +120,7 @@ export function Footer({
                   onClick={() => onNavigatePage('privacy-policy')}
                   className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
                 >
-                  गोपनीयता नीति
+                  Privacy Policy
                 </button>
               </li>
               <li>
@@ -120,7 +129,7 @@ export function Footer({
                   onClick={() => onNavigatePage('terms')}
                   className="hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
                 >
-                  नियम एवं शर्तें
+                  Terms &amp; Conditions
                 </button>
               </li>
             </ul>

@@ -19,7 +19,7 @@ import { StaticPage } from './components/StaticPage';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
 
-const VALID_CATEGORIES: CategoryId[] = ['all', 'exam-news', 'results', 'rajasthan', 'test-series'];
+const VALID_CATEGORIES: CategoryId[] = ['all', 'exam-news', 'exam-paper', 'results', 'rajasthan', 'test-series'];
 const VALID_PAGES: StaticPageId[] = ['about', 'contact', 'privacy-policy', 'terms'];
 
 function resolveLegacySlug(pathname: string): string | undefined {

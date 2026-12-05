@@ -1,4 +1,4 @@
-export type CategoryId = 'all' | 'exam-news' | 'results' | 'rajasthan' | 'test-series';
+export type CategoryId = 'all' | 'exam-news' | 'exam-paper' | 'results' | 'rajasthan' | 'test-series';
 
 export interface CategoryMeta {
   id: CategoryId;
@@ -9,6 +9,7 @@ export interface CategoryMeta {
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'all', label: 'सभी खबरें', description: 'ताज़ा शिक्षा अपडेट, परीक्षा तिथियाँ और सरकारी सूचनाएँ' },
   { id: 'exam-news', label: 'परीक्षा न्यूज़', description: 'प्रवेश परीक्षा, आवेदन तिथि, सिलेबस और एडमिट कार्ड' },
+  { id: 'exam-paper', label: 'एग्जाम पेपर', description: 'राजस्थान CET, RSSB और अन्य प्रमुख भर्ती परीक्षाओं के आधिकारिक प्रश्न पत्र व पीडीएफ लिंक' },
   { id: 'results', label: 'बोर्ड रिजल्ट्स', description: 'राजस्थान बोर्ड (RBSE) 10वीं व 12वीं परिणाम अपडेट' },
   { id: 'rajasthan', label: 'राजस्थान अपडेट', description: 'राज्य स्तरीय भर्ती, पंचायत चुनाव व नागरिक सूचनाएँ' },
   { id: 'test-series', label: 'फ्री टेस्ट सीरीज़', description: 'प्रतियोगी परीक्षाओं के लिए निशुल्क मॉक टेस्ट और PYQ' },

@@ -156,7 +156,7 @@ export function buildStaticPageSeo(origin: string, pageId: StaticPageId): SeoPay
         name: page.title,
         description: page.subtitle,
         url: canonicalUrl,
-        inLanguage: 'hi-IN',
+        inLanguage: 'en-IN',
       },
     ],
   };

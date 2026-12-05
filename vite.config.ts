@@ -189,17 +189,19 @@ export default defineConfig(() => {
           const origin = SITE_INFO.siteUrl;
           const latestDate = sortedArticles[0]?.dateISO || '2026-04-11';
 
-          // 1. Enrich root index.html with fallback article index for bots
+          // 1. Enrich root index.html with fallback article & legal page links for bots
           const homeLinksHtml = sortedArticles
             .map(
               (a) =>
                 `<li><a href="/post/${escapeAttr(a.slug)}/">${escapeHtml(a.title)}</a> — ${escapeHtml(a.excerpt)}</li>`
             )
             .join('');
+          const policyNavHtml =
+            '<nav><a href="/about/">About Us</a> | <a href="/contact/">Contact Us</a> | <a href="/privacy-policy/">Privacy Policy</a> | <a href="/terms/">Terms &amp; Conditions</a></nav>';
           const homeHtml = injectSeoIntoHtml(
             baseHtml,
             buildHomeSeo(origin, 'all'),
-            `<main><h1>JANZ TALES</h1><ul>${homeLinksHtml}</ul></main>`
+            `<main><h1>JANZ TALES</h1><ul>${homeLinksHtml}</ul>${policyNavHtml}</main>`
           );
           fs.writeFileSync(indexPath, homeHtml, 'utf8');
 
@@ -248,17 +250,30 @@ export default defineConfig(() => {
             });
           }
 
-          // 4. Generate static SEO HTML for every institutional page
+          // 4. Generate static SEO HTML for every English institutional page with full fallback body
           for (const pageId of Object.keys(STATIC_PAGES) as StaticPageId[]) {
             const seo = buildStaticPageSeo(origin, pageId);
             const page = STATIC_PAGES[pageId];
+            const sectionsHtml = page.sections
+              .map((sec) => {
+                const headingHtml = sec.heading ? `<h2>${escapeHtml(sec.heading)}</h2>` : '';
+                const parasHtml = sec.paragraphs
+                  .map((p) => `<p>${escapeHtml(p)}</p>`)
+                  .join('');
+                const listHtml = sec.list
+                  ? `<ul>${sec.list.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+                  : '';
+                return `<section>${headingHtml}${parasHtml}${listHtml}</section>`;
+              })
+              .join('');
+            const enBaseHtml = baseHtml.replace(/<html\s+lang="hi"/i, '<html lang="en"');
             writePageFile(
               distDir,
               pageId,
               injectSeoIntoHtml(
-                baseHtml,
+                enBaseHtml,
                 seo,
-                `<main><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.subtitle)}</p></main>`
+                `<main><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.subtitle)}</p>${sectionsHtml}</main>`
               )
             );
             sitemapEntries.push({

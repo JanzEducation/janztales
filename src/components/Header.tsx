@@ -18,9 +18,13 @@ interface HeaderProps {
   onOpenSearch: () => void;
 }
 
-const NAV_ITEMS: { label: string; action: 'home' | 'exam-news' | 'results' | 'rajasthan' | 'about' }[] = [
+const NAV_ITEMS: {
+  label: string;
+  action: 'home' | 'exam-news' | 'exam-paper' | 'results' | 'rajasthan' | 'about';
+}[] = [
   { label: 'होम', action: 'home' },
   { label: 'परीक्षा न्यूज़', action: 'exam-news' },
+  { label: 'एग्जाम पेपर', action: 'exam-paper' },
   { label: 'रिजल्ट्स', action: 'results' },
   { label: 'राजस्थान', action: 'rajasthan' },
   { label: 'परिचय', action: 'about' },

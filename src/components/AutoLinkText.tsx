@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
 const TOKEN_REGEX =
-  /(\[[^\]]+\]\((?:https?:\/\/|mailto:)[^)\s]+\)|https?:\/\/[^\s)<>]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|(?<![@\w/])(?:[a-z0-9-]+\.)+(?:gov\.in|nic\.in|ac\.in|org\.in|edu\.in|online|in)(?:\/[^\s),।]*)?)/gi;
+  /(\[[^\]]+\]\((?:https?:\/\/|mailto:|\/(?!\/))[^)\s]+\)|https?:\/\/[^\s)<>]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|(?<![@\w/])(?:[a-z0-9-]+\.)+(?:gov\.in|nic\.in|ac\.in|org\.in|edu\.in|online|in)(?:\/[^\s),।]*)?)/gi;
 
 function isSafeUrl(url: string): boolean {
-  return /^https?:\/\//i.test(url) || /^mailto:/i.test(url);
+  return /^https?:\/\//i.test(url) || /^mailto:/i.test(url) || /^\/(?!\/)/.test(url);
 }
 
 export function AutoLinkText({ text }: { text: string }): ReactNode {
@@ -21,8 +21,8 @@ export function AutoLinkText({ text }: { text: string }): ReactNode {
       nodes.push(text.slice(lastIndex, start));
     }
 
-    // Markdown link [label](url)
-    const mdMatch = raw.match(/^\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)$/i);
+    // Markdown link [label](url) — supports https://, http://, mailto:, and safe root-relative /paths
+    const mdMatch = raw.match(/^\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/(?!\/))[^)\s]+)\)$/i);
     if (mdMatch && isSafeUrl(mdMatch[2])) {
       const label = mdMatch[1];
       const href = mdMatch[2];

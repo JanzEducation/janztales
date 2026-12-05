@@ -17,6 +17,7 @@ const HINDI_MONTHS = [
 
 const CATEGORY_LABELS: Record<Exclude<CategoryId, 'all'>, string> = {
   'exam-news': 'परीक्षा न्यूज़',
+  'exam-paper': 'एग्जाम पेपर',
   results: 'बोर्ड रिजल्ट्स',
   rajasthan: 'राजस्थान अपडेट',
   'test-series': 'फ्री टेस्ट सीरीज़',
@@ -44,6 +45,9 @@ function stripQuotes(val: string): string {
 
 function normalizeCategory(raw?: string): Exclude<CategoryId, 'all'> {
   const v = (raw || '').trim().toLowerCase();
+  if (v === 'exam-paper' || v === 'exam-papers' || v === 'paper' || v === 'papers') {
+    return 'exam-paper';
+  }
   if (v === 'results' || v === 'result') return 'results';
   if (v === 'rajasthan' || v === 'jobs' || v === 'update') return 'rajasthan';
   if (v === 'test-series' || v === 'test') return 'test-series';

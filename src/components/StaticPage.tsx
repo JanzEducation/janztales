@@ -22,25 +22,25 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
   };
 
   const mailtoHref = `mailto:${SITE_INFO.primaryEmail}?subject=${encodeURIComponent(
-    `JANZ TALES संपर्क — ${name || 'पाठक संदेश'}`
-  )}&body=${encodeURIComponent(`नाम: ${name}\nईमेल: ${email}\n\nसंदेश:\n${message}`)}`;
+    `JANZ TALES Inquiry — ${name || 'Reader Message'}`
+  )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
 
   return (
-    <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div lang="en" className="max-w-[900px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <button
         type="button"
         onClick={onBackHome}
         className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 dark:text-zinc-400 hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
-        होमपेज पर लौटें
+        Back to Home
       </button>
 
       <header className="mt-6 pb-8 border-b border-stone-200 dark:border-zinc-800">
         <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-zinc-400">
           <span className="font-semibold text-red-700 dark:text-red-400">{page.kicker}</span>
           <span aria-hidden="true">·</span>
-          <span>अंतिम अपडेट: {page.updatedAt}</span>
+          <span>Last Updated: {page.updatedAt}</span>
         </div>
         <h1 className="mt-2.5 headline-balance text-2xl sm:text-4xl font-bold text-stone-950 dark:text-zinc-50">
           {page.title}
@@ -50,7 +50,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
         </p>
       </header>
 
-      <div className="mt-8 space-y-8 text-base leading-[1.82] text-stone-700 dark:text-zinc-300 max-w-[70ch]">
+      <div className="mt-8 space-y-8 text-base leading-[1.82] text-stone-700 dark:text-zinc-300 max-w-[72ch]">
         {page.sections.map((sec, i) => (
           <section key={i} className="space-y-3.5">
             {sec.heading && (
@@ -80,20 +80,21 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
           <section className="pt-4">
             <div className="p-6 sm:p-8 rounded-lg bg-white dark:bg-[#18181B] border border-stone-200 dark:border-zinc-800">
               <h2 className="text-lg font-bold text-stone-950 dark:text-zinc-50">
-                संदेश भेजें
+                Send Us a Message
               </h2>
               <p className="mt-1 text-sm text-stone-600 dark:text-zinc-400">
-                अपना संदेश तैयार करें और सीधे ईमेल ऐप से {SITE_INFO.primaryEmail} पर भेजें।
+                Compose your message below and send it directly via your email app to{' '}
+                {SITE_INFO.primaryEmail}.
               </p>
 
               {submitted ? (
                 <div className="mt-6 p-5 rounded-md bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 space-y-3">
                   <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-300 font-semibold text-sm">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    आपका संदेश तैयार है
+                    Your message is ready to send
                   </div>
                   <p className="text-sm text-stone-700 dark:text-zinc-300">
-                    सीधे अपना ईमेल क्लाइंट खोलकर भेजने के लिए नीचे दिए बटन पर क्लिक करें।
+                    Click the button below to open your email client with your message pre-filled.
                   </p>
                   <div className="flex flex-wrap gap-3 pt-1">
                     <a
@@ -101,7 +102,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                       className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-red-700 text-white hover:bg-red-800 transition-colors"
                     >
                       <Mail className="w-4 h-4" />
-                      ईमेल ऐप में भेजें
+                      Send via Email App
                     </a>
                     <button
                       type="button"
@@ -113,7 +114,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                       }}
                       className="px-4 py-2 text-sm font-medium rounded-md border border-stone-300 dark:border-zinc-700 text-stone-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                     >
-                      नया संदेश लिखें
+                      Write Another Message
                     </button>
                   </div>
                 </div>
@@ -125,7 +126,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                         htmlFor="contact-name"
                         className="block text-xs font-medium text-stone-700 dark:text-zinc-300 mb-1.5"
                       >
-                        आपका नाम
+                        Your Name
                       </label>
                       <input
                         id="contact-name"
@@ -133,7 +134,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="जैसे: राहुल शर्मा"
+                        placeholder="e.g., Rahul Sharma"
                         className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
                       />
                     </div>
@@ -142,7 +143,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                         htmlFor="contact-email"
                         className="block text-xs font-medium text-stone-700 dark:text-zinc-300 mb-1.5"
                       >
-                        ईमेल पता
+                        Email Address
                       </label>
                       <input
                         id="contact-email"
@@ -161,7 +162,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                       htmlFor="contact-message"
                       className="block text-xs font-medium text-stone-700 dark:text-zinc-300 mb-1.5"
                     >
-                      संदेश / सुझाव
+                      Message / Inquiry
                     </label>
                     <textarea
                       id="contact-message"
@@ -169,7 +170,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="अपना प्रश्न, सुझाव या सुधार विवरण लिखें..."
+                      placeholder="Write your question, feedback, or correction details..."
                       className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-md bg-[#FAFAF9] dark:bg-[#0F0F10] border border-stone-200 dark:border-zinc-800 text-stone-900 dark:text-zinc-100 focus:outline-none focus:border-red-700 dark:focus:border-red-500"
                     />
                   </div>
@@ -179,7 +180,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                       type="submit"
                       className="px-5 py-2.5 text-sm font-medium rounded-md bg-stone-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-red-700 dark:hover:bg-red-500 dark:hover:text-white transition-colors cursor-pointer"
                     >
-                      संदेश तैयार करें
+                      Prepare Message
                     </button>
                     <a
                       href={SITE_INFO.instagramUrl}
@@ -187,7 +188,7 @@ export function StaticPage({ pageId, onBackHome }: StaticPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-stone-600 dark:text-zinc-400 hover:text-red-700 dark:hover:text-red-400"
                     >
-                      Instagram पर जुड़ें ({SITE_INFO.instagramHandle})
+                      Connect on Instagram ({SITE_INFO.instagramHandle})
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
