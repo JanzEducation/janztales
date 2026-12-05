@@ -35,15 +35,6 @@ export function ArticleReader({
   const [fontScale, setFontScale] = useState<FontScale>('md');
   const [copied, setCopied] = useState(false);
 
-  const headings = useMemo(
-    () =>
-      article.blocks.filter(
-        (b): b is Extract<ContentBlock, { type: 'heading' }> =>
-          b.type === 'heading' && b.level === 2
-      ),
-    [article]
-  );
-
   const related = useMemo(
     () => getRelatedArticles(article.slug, article.category, 3),
     [article]
@@ -262,56 +253,8 @@ export function ArticleReader({
             </div>
           </div>
 
-          {/* Sticky Right Margin Rail (Quick Facts + TOC + Related) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-7">
-            {/* Quick Summary Definition List */}
-            {article.quickFacts.length > 0 && (
-              <section className="p-5 rounded-lg bg-white dark:bg-[#18181B] border border-stone-200 dark:border-zinc-800">
-                <h2 className="text-sm font-bold text-stone-950 dark:text-zinc-50 pb-3 border-b border-stone-200 dark:border-zinc-800">
-                  मुख्य विवरण (एक नज़र में)
-                </h2>
-                <dl className="mt-3.5 divide-y divide-stone-100 dark:divide-zinc-800/80 text-sm">
-                  {article.quickFacts.map((fact) => (
-                    <div key={fact.label} className="py-2.5 first:pt-0 last:pb-0">
-                      <dt className="text-xs text-stone-500 dark:text-zinc-400">
-                        {fact.label}
-                      </dt>
-                      <dd className="mt-0.5 font-medium text-stone-900 dark:text-zinc-100 font-editorial-mono break-words">
-                        <AutoLinkText text={fact.value} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            )}
-
-            {/* Table of Contents */}
-            {headings.length > 1 && (
-              <nav
-                aria-label="लेख की विषय-सूची"
-                className="p-5 rounded-lg bg-white dark:bg-[#18181B] border border-stone-200 dark:border-zinc-800"
-              >
-                <h2 className="text-sm font-bold text-stone-950 dark:text-zinc-50 pb-3 border-b border-stone-200 dark:border-zinc-800">
-                  इस लेख में
-                </h2>
-                <ol className="mt-3.5 space-y-2.5 text-sm">
-                  {headings.map((h, i) => (
-                    <li key={h.id} className="flex items-baseline gap-2.5">
-                      <span className="font-editorial-mono text-xs text-stone-400 dark:text-zinc-500 shrink-0">
-                        {String(i + 1).padStart(2, '0')}.
-                      </span>
-                      <a
-                        href={`#${h.id}`}
-                        className="text-stone-700 dark:text-zinc-300 hover:text-red-700 dark:hover:text-red-400 transition-colors leading-snug"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-
+          {/* Sticky Right Margin Rail (Related Articles only) */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
             {/* Related Articles (Strict non-duplicate list) */}
             <section className="p-5 rounded-lg bg-white dark:bg-[#18181B] border border-stone-200 dark:border-zinc-800">
               <h2 className="text-sm font-bold text-stone-950 dark:text-zinc-50 pb-3 border-b border-stone-200 dark:border-zinc-800">
